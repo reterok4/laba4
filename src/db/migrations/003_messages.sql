@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS TicketMessages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ticketId INTEGER NOT NULL,
+    authorId INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    createdAt TEXT NOT NULL,
+    updatedAt TEXT,
+    FOREIGN KEY (ticketId) REFERENCES Tickets(id) ON DELETE CASCADE,
+    FOREIGN KEY (authorId) REFERENCES Users(id) ON DELETE CASCADE
+);

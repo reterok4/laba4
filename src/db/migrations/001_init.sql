@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS Users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    role TEXT NOT NULL CHECK(role IN ('Admin', 'Client', 'Support')),
+    createdAt TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Statuses (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    colorCode TEXT NOT NULL
+);
