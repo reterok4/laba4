@@ -204,7 +204,7 @@ document.getElementById("ticketForm").addEventListener("submit", async (e) => {
 
     if (!isValid) return;
 
-    const method = editingId ? "PUT" : "POST";
+    const method = editingId ? "PUT" : "POST"; 
     const url = editingId ? `${API_URL}/tickets/${editingId}` : `${API_URL}/tickets`;
 
     try {
