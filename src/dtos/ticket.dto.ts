@@ -1,4 +1,4 @@
-export type TicketPriority = 'Низький' | 'Середній' | 'Високий';
+export type TicketPriority = 'Low' | 'Medium' | 'High';
 
 export interface CreateTicketDto {
     authorId: string;
@@ -8,9 +8,9 @@ export interface CreateTicketDto {
     message: string;
 }
 
-export interface UpdateTicketDto extends Partial<CreateTicketDto> {}
+export type UpdateTicketDto = Partial<CreateTicketDto>;
 
 export interface TicketResponseDto extends CreateTicketDto {
     id: string;
-    
+    createdAt?: Date;
 }

@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Заявка в техпідтримку (Варіант 9)</title>
     <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
+    <script src="app.js?v=2" defer></script>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>Заявка в техпідтримку (Варіант №9)</h1>  
+            <h1>Заявка в техпідтримку (Варіант №9)</h1>
         </header>
 
         <nav class="main-nav">
@@ -25,7 +25,7 @@
                     <h2>Створити тікет</h2>
                     <form id="ticketForm">
                         <div class="field">
-                            <label for="authorSelect">Автор (Користувач)</label>
+                            <label for="authorSelect">Автор (користувач)</label>
                             <select id="authorSelect"><option value="">Завантаження...</option></select>
                             <p class="error-text" id="authorError"></p>
                         </div>
@@ -67,6 +67,7 @@
                 </section>
 
                 <section id="controls-section">
+                    <h2>Пошук, фільтр і статистика</h2>
                     <div class="toolbar">
                         <input type="text" id="searchInput" placeholder="Пошук за темою..." />
                         <select id="filterStatus">
@@ -74,10 +75,11 @@
                         </select>
                         <select id="sortPriority">
                             <option value="">Без сортування</option>
-                            <option value="asc">Пріоритет (Низький -> Високий)</option>
-                            <option value="desc">Пріоритет (Високий -> Низький)</option>
+                            <option value="asc">Пріоритет: низький -> високий</option>
+                            <option value="desc">Пріоритет: високий -> низький</option>
                         </select>
                     </div>
+                    <div id="statsPanel" class="stats-panel"></div>
                 </section>
 
                 <section id="list-section">
@@ -139,15 +141,14 @@
 
             <div id="messages-view" class="view-section">
                 <section>
-                    <button id="backToTicketsBtn" style="margin-bottom: 12px;">&larr; Назад до тікетів</button>
+                    <button id="backToTicketsBtn" class="back-btn" style="margin-bottom: 12px;">Назад до тікетів</button>
                     <h2 id="chatTicketSubject">Тема тікета</h2>
-                    
-                    <div id="messagesContainer" class="messages-container">
-                        </div>
+
+                    <div id="messagesContainer" class="messages-container"></div>
 
                     <form id="messageForm" style="margin-top: 16px;">
                         <div class="field">
-                            <label>Автор повідомлення</label>
+                            <label for="messageAuthorSelect">Автор повідомлення</label>
                             <select id="messageAuthorSelect" required></select>
                         </div>
                         <div class="field">
@@ -157,7 +158,6 @@
                     </form>
                 </section>
             </div>
-
         </main>
     </div>
 </body>

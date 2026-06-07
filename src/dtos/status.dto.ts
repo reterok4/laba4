@@ -3,7 +3,7 @@ export interface CreateStatusDto {
     colorCode: string;
 }
 
-export interface UpdateStatusDto extends Partial<CreateStatusDto> {}
+export type UpdateStatusDto = Partial<CreateStatusDto>;
 
 export interface StatusResponseDto extends CreateStatusDto {
     id: string;

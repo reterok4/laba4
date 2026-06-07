@@ -1,4 +1,4 @@
-export type UserRole = 'Адмін' | 'Клієнт' | 'Підтримка';
+export type UserRole = 'Admin' | 'Client' | 'Support';
 
 export interface CreateUserDto {
     name: string;
@@ -6,7 +6,7 @@ export interface CreateUserDto {
     role: UserRole;
 }
 
-export interface UpdateUserDto extends Partial<CreateUserDto> {}
+export type UpdateUserDto = Partial<CreateUserDto>;
 
 export interface UserResponseDto extends CreateUserDto {
     id: string;

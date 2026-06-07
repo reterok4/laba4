@@ -1,5 +1,5 @@
 import { all, get, run, escapeSqlString } from '../db/dbClient';
-import { TicketResponseDto } from '../dtos/ticket.dto';
+import { CreateTicketDto, TicketResponseDto, UpdateTicketDto } from '../dtos/ticket.dto';
 
 class TicketRepository {
     async getAll(statusId?: string, sort?: 'asc' | 'desc'): Promise<TicketResponseDto[]> {
@@ -59,12 +59,30 @@ class TicketRepository {
         return await get(sql);
     }
 
-    async create(data: Omit<TicketResponseDto, 'id'>): Promise<TicketResponseDto> {
+    async create(data: CreateTicketDto): Promise<TicketResponseDto> {
         const result = await run(`
             INSERT INTO Tickets (authorId, subject, statusId, priority, message, createdAt)
             VALUES (${Number(data.authorId)}, '${escapeSqlString(data.subject)}', ${Number(data.statusId)}, '${escapeSqlString(data.priority)}', '${escapeSqlString(data.message)}', '${new Date().toISOString()}');
         `);
         return (await this.getById(result.lastID.toString()))!;
+    }
+
+    async update(id: string, data: UpdateTicketDto): Promise<TicketResponseDto | undefined> {
+        const current = await this.getById(id);
+        if (!current) return undefined;
+
+        const next = { ...current, ...data };
+        await run(`
+            UPDATE Tickets
+            SET authorId = ${Number(next.authorId)},
+                subject = '${escapeSqlString(next.subject)}',
+                statusId = ${Number(next.statusId)},
+                priority = '${escapeSqlString(next.priority)}',
+                message = '${escapeSqlString(next.message)}'
+            WHERE id = ${Number(id)};
+        `);
+
+        return await this.getById(id);
     }
 
     async delete(id: string): Promise<boolean> {
@@ -77,7 +95,8 @@ class TicketRepository {
             ...row, 
             id: row.id.toString(), 
             authorId: row.authorId.toString(),
-            statusId: row.statusId.toString()
+            statusId: row.statusId.toString(),
+            createdAt: row.createdAt ? new Date(row.createdAt) : undefined
         };
     }
 }
